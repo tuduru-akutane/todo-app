@@ -1,0 +1,24 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "A simple Todo application built with TypeScript",
+  "main": "app.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "start": "python3 -m http.server 8000",
+    "start:build": "npm run build && npm start",
+    "test": "echo \"Tests are in tests/test-runner.html\""
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "todo",
+    "typescript",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "MIT"
+}

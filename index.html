@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoList</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="header">
+        <h1 class="title">TodoList</h1>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="icon-svg"
+        >
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+        </svg>
+      </header>
+
+      <main class="container">
+        <!-- 入力フォーム -->
+        <div class="input-area">
+          <input type="text" id="todo-input" placeholder="今日やることを書く" />
+          <button id="add-btn" type="button">Add</button>
+        </div>
+
+        <!-- Todoリスト表示部分 -->
+        <ul id="todo-list" class="todo-list">
+          <!-- ここにJSでカードが入ってくる -->
+        </ul>
+      </main>
+
+      <!-- 設定パネル全体（初期状態は非表示） -->
+      <div class="settings-panel" id="settings-panel">
+        <!-- ----- セクション：ヘッダー ----- -->
+        <header>Setting</header>
+        <div class="settings-inner">
+          <!-- ----- セクション：テーマ ----- -->
+          <div class="settings-section">
+            <h2 class="settings-title">テーマ</h2>
+
+            <div class="setting-item">
+              <span>ライトテーマ</span>
+              <input type="radio" name="theme" value="light" checked />
+            </div>
+
+            <div class="setting-item">
+              <span>ダークテーマ</span>
+              <input type="radio" name="theme" value="dark" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- ----- セクション：表示設定 ----- -->
+          <div class="settings-section">
+            <h2 class="settings-title">表示設定</h2>
+
+            <div class="setting-item">
+              <span>完了したタスクを非表示</span>
+              <input type="checkbox" name="hide-completed" />
+            </div>
+
+            <div class="setting-item">
+              <span>完了したタスクを下に移動</span>
+              <input type="checkbox" name="move-completed" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- ----- セクション：並び替え ----- -->
+          <div class="settings-section">
+            <h2 class="settings-title">タスクの並び順</h2>
+
+            <div class="setting-item">
+              <span>追加順</span>
+              <input type="radio" name="sort" value="created" checked />
+            </div>
+
+            <div class="setting-item">
+              <span>名前（A→Z）</span>
+              <input type="radio" name="sort" value="az" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- ----- セクション：操作 ----- -->
+          <div class="settings-section">
+            <h2 class="settings-title">操作</h2>
+
+            <div class="setting-item">
+              <button id="delete-completed-btn" class="danger-btn">
+                完了タスクを一括削除
+              </button>
+            </div>
+
+            <div class="setting-item">
+              <button id="delete-all-btn" class="danger-btn">
+                全てのタスクを削除
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

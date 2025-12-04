@@ -1,0 +1,431 @@
+/* ------------------------------
+   全体レイアウト
+------------------------------ */
+body {
+  margin: 0;
+  background-color: #000;
+  background-image: linear-gradient(45deg, #111 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #111 75%),
+    linear-gradient(45deg, #111 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #111 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 0, 20px -20px, 0px 20px;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* 中央の白いエリア */
+.app-container {
+  /* 背景（アプリ全体） */
+  --bg: #f4f4f5;
+
+  /* カード背景色 */
+  --card-bg: #ffffff;
+
+  /* 枠線 */
+  --border: #ccc;
+
+  /* テキスト（基本） */
+  --text: #1a1a1a;
+
+  /* ヘッダー背景 */
+  --header-bg: #ffffff;
+
+  /* ボタンテキスト */
+  --button-text: #fff;
+
+  /* カードテキスト */
+  --sub-text: #4b5563;
+
+  /* アイコン色 */
+  --icon: #3b82f6;
+
+  --add-btn: #3b82f6;
+
+  /* ホバー時の色 */
+  --hover-bg: #f9fafb;
+
+  /* 完了タスクのテキスト色 */
+  --completed-text: #888;
+
+  position: relative;
+  margin: 40px 0;
+  width: 1440px;
+  min-height: 1024px;
+  background-color: var(--bg);
+  box-shadow: 0 3px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+}
+
+.dark {
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #b0b0b0;
+  --sub-text: #b0b0b0;
+  --header-bg: #1e1e1e;
+  --input-bg: #ddd;
+  --button-text: #e0e0e0;
+  --icon: #bb86fc;
+  --add-btn: #bb86fc;
+  --hover-bg: #3700b3;
+  --completed-text: #777;
+}
+
+/* ------------------------------
+   ヘッダー
+------------------------------ */
+header {
+  background: var(--header-bg);
+  width: 100%;
+  max-width: 1440px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0px 2px 5px rgb(0, 0, 0, 0.25);
+}
+
+.title {
+  margin-left: 10px;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.icon-svg {
+  display: block;
+  fill: var(--icon);
+  margin-right: 12px;
+}
+
+/* ------------------------------
+   入力フォーム部分
+------------------------------ */
+.input-area {
+  width: 730px;
+  margin: 40px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#todo-input {
+  width: 640px;
+  height: 40px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+#add-btn {
+  width: 80px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background-color: var(--add-btn);
+  color: var(--button-text);
+}
+
+/* ------------------------------
+   タスクリスト
+------------------------------ */
+.todo-list {
+  width: 600px; /* ← カード幅に合わせる（中央揃えを維持） */
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.todo-card {
+  background-color: var(--card-bg);
+  width: 600px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  position: relative;
+  overflow: visible;
+  transition: 0.3s ease;
+}
+
+.todo-card:hover {
+  background-color: var(--hover-bg);
+  transform: translateY(-4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+/* 完了状態 */
+.todo-card.completed .task-text {
+  text-decoration: line-through;
+  color: var(--completed-text);
+}
+
+.todo-card.completed {
+  opacity: 0.7;
+}
+
+.task-text {
+  word-break: break-word;
+  color: var(--sub-text);
+  font-size: 16px;
+  flex-grow: 1;
+}
+
+/* チェックボックス（丸 or ボックス想定） */
+.todo-check {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+/* ===============================
+   3点メニュー（⋮）追加
+================================ */
+.todo-menu-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--icon);
+  cursor: pointer;
+  margin-right: 12px;
+  padding: 0;
+  line-height: 1;
+}
+
+.todo-menu {
+  position: absolute;
+  left: -50px;
+  top: -1.5px;
+  display: none;
+  background: var(--hover-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5.5px 8px;
+  z-index: 100;
+}
+
+.todo-menu.show {
+  display: block;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--sub-text);
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  padding: 4px 0;
+}
+
+/* ------------------------------
+   設定メニュー
+------------------------------ */
+
+/* ===============================
+   サイドパネル（設定メニュー全体）
+================================ */
+.settings-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+  visibility: hidden; /* 初期は隠しておく */
+  width: 300px;
+  height: 100%;
+  background: var(--header-bg);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease;
+  z-index: 9999;
+  box-shadow: 0 3px 20px rgb(30, 30, 30);
+}
+
+/* 表示するときに付与するクラス */
+.settings-panel.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-panel header {
+  padding-left: 20px;
+  width: 280px;
+  height: 60px;
+  background: var(--header-bg);
+  color: var(--text);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* 内側コンテンツのレイアウト */
+.settings-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* セクションタイトル */
+.settings-title {
+  padding-left: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--sub-text);
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   項目配置
+================================ */
+.setting-item {
+  display: flex;
+  margin-left: 10px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  color: var(--sub-text);
+  font-size: 15px;
+}
+
+.danger-btn {
+  background: transparent;
+  border: 1px solid #e11d48;
+  color: #e11d48;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  background: rgba(225, 29, 72, 0.06);
+}
+
+/* ------------------------------
+   Toast (通知) スタイル
+   ------------------------------ */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10000;
+}
+
+.toast {
+  min-width: 200px;
+  max-width: 360px;
+  background: #222;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.toast-info {
+  background: #333;
+}
+.toast-success {
+  background: #059669;
+}
+.toast-error {
+  background: #dc2626;
+}
+
+.toast .message {
+  flex: 1;
+  word-break: break-word;
+}
+.toast .action-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toast:hover {
+  transform: translateY(-2px);
+}
+
+.setting-item input[type="radio"] {
+  margin-left: 8px; /* 今より少しだけ内側へ */
+}
+
+/* ===============================
+   区切り線
+================================ */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0 10px; /* Figmaで設定した「区切り線と項目の余白」 */
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    overflow-x: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .input-area {
+    width: 80%;
+    margin: 20px auto 0;
+    padding: 0 12px;
+  }
+
+  #todo-input {
+    width: 100%;
+  }
+
+  .todo-list {
+    width: 85%;
+    padding: 0 12px;
+  }
+
+  .todo-card {
+    margin: 0 auto;
+    width: 70%;
+  }
+
+  .delete-btn {
+    flex-shrink: 0; /* 削除ボタンが潰れないように */
+  }
+
+  .settings-panel {
+    width: 65%;
+    right: -100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .settings-panel.open {
+    right: 0;
+  }
+
+  .settings-panel header {
+    width: 100%;
+  }
+}
